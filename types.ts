@@ -40,6 +40,16 @@ export interface TaskTicket {
   createdAt: string;
 }
 
+export interface ResourceLink {
+  id: string;
+  title: string;
+  url: string;
+  type: 'article' | 'video' | 'podcast';
+  source: string;
+  duration?: string; // e.g. "5 min read" or "12:30"
+  isNew?: boolean;
+}
+
 export enum LayerType {
   LEARN = 'LEARN',
   ASSIST = 'ASSIST',

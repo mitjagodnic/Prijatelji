@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { User, Module, LeaderboardEntry, LayerType } from './types';
+import { User, Module, LeaderboardEntry, LayerType, ResourceLink } from './types';
 import { GamificationHeader } from './components/GamificationHeader';
 import { Dashboard } from './components/Dashboard';
 import { ModuleView } from './components/ModuleView';
@@ -157,6 +157,34 @@ const LEADERBOARD_DATA: LeaderboardEntry[] = [
   { id: 'u4', name: 'Ema R.', xp: 900, avatar: 'https://picsum.photos/100/100?random=4', highFives: 1 },
 ];
 
+const INITIAL_RESOURCES: ResourceLink[] = [
+  {
+    id: 'r1',
+    title: 'Storytelling is Dead. Long Live Storydoing.',
+    url: 'https://www.forbes.com',
+    type: 'article',
+    source: 'Forbes',
+    duration: '5 min read',
+    isNew: true
+  },
+  {
+    id: 'r2',
+    title: 'How Red Bull Became a Media Company',
+    url: 'https://www.youtube.com',
+    type: 'video',
+    source: 'YouTube / Marketing Dive',
+    duration: '12:40'
+  },
+  {
+    id: 'r3',
+    title: 'The Trust Economy: Why B2B needs human faces',
+    url: 'https://hbr.org',
+    type: 'article',
+    source: 'Harvard Business Review',
+    duration: '8 min read'
+  }
+];
+
 const App: React.FC = () => {
   const [user, setUser] = useState<User>(INITIAL_USER);
   const [modules, setModules] = useState<Module[]>(INITIAL_MODULES_DATA);
@@ -256,6 +284,7 @@ const App: React.FC = () => {
             user={user}
             modules={modules}
             leaderboard={LEADERBOARD_DATA}
+            resources={INITIAL_RESOURCES}
             onModuleSelect={handleModuleSelect}
             onBookConsultation={() => setIsBookingModalOpen(true)}
           />

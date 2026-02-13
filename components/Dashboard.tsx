@@ -1,18 +1,19 @@
 import React, { useState } from 'react';
-import { Module, LeaderboardEntry, User } from '../types';
+import { Module, LeaderboardEntry, User, ResourceLink } from '../types';
 import { ModuleCard } from './ModuleCard';
-import { Trophy, BookOpen, Clock, Calendar, Hand, Sparkles, Medal } from 'lucide-react';
+import { Trophy, BookOpen, Clock, Calendar, Hand, Sparkles, Medal, Newspaper, Youtube, ExternalLink, Headphones, Bookmark } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface Props {
   user: User;
   modules: Module[];
   leaderboard: LeaderboardEntry[];
+  resources: ResourceLink[];
   onModuleSelect: (moduleId: string) => void;
   onBookConsultation: () => void;
 }
 
-export const Dashboard: React.FC<Props> = ({ user, modules, leaderboard: initialLeaderboard, onModuleSelect, onBookConsultation }) => {
+export const Dashboard: React.FC<Props> = ({ user, modules, leaderboard: initialLeaderboard, resources, onModuleSelect, onBookConsultation }) => {
   const [leaderboard, setLeaderboard] = useState(initialLeaderboard);
   const [animatingId, setAnimatingId] = useState<string | null>(null);
 
@@ -163,6 +164,62 @@ export const Dashboard: React.FC<Props> = ({ user, modules, leaderboard: initial
                     </div>
                 ))}
             </div>
+        </div>
+
+        {/* Curated Resources (NEW) */}
+        <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+            <div className="flex items-center justify-between mb-4">
+                <h3 className="font-bold font-serif text-slate-900 flex items-center">
+                    <Bookmark className="w-4 h-4 mr-2 text-slate-900" />
+                    Uredniški izbor
+                </h3>
+            </div>
+            
+            <div className="space-y-4">
+               {resources.map((res) => (
+                  <a 
+                    key={res.id} 
+                    href={res.url} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-start space-x-3 group cursor-pointer"
+                  >
+                     <div className="mt-1 flex-shrink-0">
+                        {res.type === 'video' ? (
+                           <div className="w-8 h-8 rounded bg-red-50 flex items-center justify-center group-hover:bg-red-100 transition-colors">
+                              <Youtube className="w-4 h-4 text-red-600" />
+                           </div>
+                        ) : res.type === 'podcast' ? (
+                            <div className="w-8 h-8 rounded bg-purple-50 flex items-center justify-center group-hover:bg-purple-100 transition-colors">
+                              <Headphones className="w-4 h-4 text-purple-600" />
+                           </div>
+                        ) : (
+                           <div className="w-8 h-8 rounded bg-slate-100 flex items-center justify-center group-hover:bg-slate-200 transition-colors">
+                              <Newspaper className="w-4 h-4 text-slate-600" />
+                           </div>
+                        )}
+                     </div>
+                     <div className="flex-grow min-w-0">
+                        <div className="flex items-center justify-between">
+                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{res.source}</span>
+                           {res.isNew && <span className="text-[9px] font-bold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded">NOVO</span>}
+                        </div>
+                        <h4 className="text-sm font-bold text-slate-900 leading-tight group-hover:underline decoration-slate-900 truncate pr-2">
+                           {res.title}
+                        </h4>
+                        <div className="flex items-center mt-1 text-xs text-slate-500">
+                           <Clock className="w-3 h-3 mr-1" />
+                           {res.duration}
+                           <ExternalLink className="w-3 h-3 ml-2 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </div>
+                     </div>
+                  </a>
+               ))}
+            </div>
+            
+            <button className="w-full mt-4 text-xs font-bold text-slate-500 hover:text-slate-900 py-2 border border-dashed border-slate-300 rounded hover:border-slate-400 transition-all">
+               Poglej arhiv
+            </button>
         </div>
 
         {/* Promo Box */}
