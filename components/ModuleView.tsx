@@ -11,9 +11,10 @@ interface Props {
   module: Module;
   onBack: () => void;
   onCompleteLayer: (layer: LayerType, xp: number) => void;
+  onNotify: (title: string, message: string, type: 'success' | 'info' | 'reward') => void;
 }
 
-export const ModuleView: React.FC<Props> = ({ module, onBack, onCompleteLayer }) => {
+export const ModuleView: React.FC<Props> = ({ module, onBack, onCompleteLayer, onNotify }) => {
   const [activeLayer, setActiveLayer] = useState<LayerType>(LayerType.LEARN);
   const [showConfetti, setShowConfetti] = useState(false);
 
@@ -126,7 +127,7 @@ export const ModuleView: React.FC<Props> = ({ module, onBack, onCompleteLayer })
                 <LayerAssist module={module} onComplete={() => handleComplete(LayerType.ASSIST, 20)} />
               )}
               {activeLayer === LayerType.DELEGATE && (
-                <LayerDelegate module={module} onComplete={() => handleComplete(LayerType.DELEGATE, 100)} />
+                <LayerDelegate module={module} onComplete={() => handleComplete(LayerType.DELEGATE, 100)} onNotify={onNotify} />
               )}
             </motion.div>
           </AnimatePresence>

@@ -50,6 +50,15 @@ export interface ResourceLink {
   isNew?: boolean;
 }
 
+export interface Notification {
+  id: string;
+  title: string;
+  message: string;
+  type: 'info' | 'success' | 'warning' | 'reward';
+  timestamp: Date;
+  isRead: boolean;
+}
+
 export enum LayerType {
   LEARN = 'LEARN',
   ASSIST = 'ASSIST',

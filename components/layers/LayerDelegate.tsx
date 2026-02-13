@@ -8,9 +8,10 @@ import { estimateAgencyTask } from '../../services/geminiService';
 interface Props {
   module: Module;
   onComplete: () => void;
+  onNotify: (title: string, message: string, type: 'success' | 'info' | 'reward') => void;
 }
 
-export const LayerDelegate: React.FC<Props> = ({ module, onComplete }) => {
+export const LayerDelegate: React.FC<Props> = ({ module, onComplete, onNotify }) => {
   const [brief, setBrief] = useState('');
   const [date, setDate] = useState('');
   const [step, setStep] = useState<'brief' | 'estimate' | 'success'>('brief');
@@ -39,6 +40,14 @@ export const LayerDelegate: React.FC<Props> = ({ module, onComplete }) => {
   const handleConfirmDelegation = () => {
     // Simulate final API submission
     setStep('success');
+    
+    // Notify the user
+    onNotify(
+      "Naloga sprejeta!", 
+      `Vaš brief za "${module.title}" je bil uspešno posredovan uredništvu. Ocenjen čas: ${estimate?.time}.`,
+      "success"
+    );
+
     setTimeout(() => {
       onComplete();
     }, 1500);

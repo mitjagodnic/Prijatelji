@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { User, Module, LeaderboardEntry, LayerType, ResourceLink } from './types';
+import { User, Module, LeaderboardEntry, LayerType, ResourceLink, Notification } from './types';
 import { GamificationHeader } from './components/GamificationHeader';
 import { Dashboard } from './components/Dashboard';
 import { ModuleView } from './components/ModuleView';
@@ -16,7 +16,7 @@ const INITIAL_USER: User = {
   role: 'employee',
   xp: 1250,
   level: 4,
-  streakDays: 4, // Incremented for demo
+  streakDays: 4, 
   badges: ['Prvi korak', 'Mojster besede', 'Video Star'],
 };
 
@@ -193,6 +193,44 @@ const App: React.FC = () => {
   const [isToolsModalOpen, setIsToolsModalOpen] = useState(false);
   const [isDailyRewardOpen, setIsDailyRewardOpen] = useState(false);
   
+  // Notification State
+  const [notifications, setNotifications] = useState<Notification[]>([
+    {
+       id: 'n0',
+       title: 'Dobrodošli v Storydoing Akademiji!',
+       message: 'Raziščite nove module in si prislužite prve značke.',
+       type: 'info',
+       timestamp: new Date(),
+       isRead: false
+    }
+  ]);
+
+  // Simulate incoming notifications for demo purposes
+  useEffect(() => {
+    // Simulate a High Five from a colleague after 8 seconds
+    const highFiveTimer = setTimeout(() => {
+       addNotification(
+         'Sara J. ti je poslala "High Five"!', 
+         'Čestitke za napredek pri modulu "Bodi-Naredi-Povej".', 
+         'reward'
+       );
+    }, 8000);
+
+    // Simulate new curated content
+    const contentTimer = setTimeout(() => {
+        addNotification(
+          'Nova vsebina v Uredniškem izboru',
+          'Preverite članek: "Zakaj B2B kupci sovražijo stock fotografije".',
+          'info'
+        );
+    }, 25000);
+
+    return () => {
+        clearTimeout(highFiveTimer);
+        clearTimeout(contentTimer);
+    };
+  }, []);
+
   // Show daily reward on "mount" (simulated login)
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -215,6 +253,29 @@ const App: React.FC = () => {
   const handleClaimReward = () => {
       setIsDailyRewardOpen(false);
       setUser(prev => ({...prev, xp: prev.xp + 10 }));
+  };
+
+  // --- NOTIFICATION HELPERS ---
+  const addNotification = (title: string, message: string, type: 'info' | 'success' | 'warning' | 'reward') => {
+     setNotifications(prev => [
+       {
+         id: Math.random().toString(36).substr(2, 9),
+         title,
+         message,
+         type,
+         timestamp: new Date(),
+         isRead: false
+       },
+       ...prev
+     ]);
+  };
+
+  const markAllRead = () => {
+     setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
+  };
+
+  const clearNotification = (id: string) => {
+      setNotifications(prev => prev.filter(n => n.id !== id));
   };
 
   const handleCompleteLayer = (moduleId: string, layer: LayerType, xpEarned: number) => {
@@ -247,6 +308,13 @@ const App: React.FC = () => {
               ...updatedModules[moduleIndex + 1], 
               isLocked: false 
             };
+            
+            // Notify about unlock
+            addNotification(
+                'Nov modul odklenjen!', 
+                `Odklenili ste modul: "${updatedModules[moduleIndex + 1].title}".`, 
+                'success'
+            );
           }
         } 
         // Logic for other layers (Visual progress only)
@@ -268,7 +336,10 @@ const App: React.FC = () => {
       {!activeModuleId && (
         <GamificationHeader 
           user={user} 
+          notifications={notifications}
           onOpenTools={() => setIsToolsModalOpen(true)}
+          onMarkAllRead={markAllRead}
+          onClearNotification={clearNotification}
         />
       )}
       
@@ -278,6 +349,7 @@ const App: React.FC = () => {
             module={activeModule} 
             onBack={handleBackToDashboard}
             onCompleteLayer={(layer, xp) => handleCompleteLayer(activeModule.id, layer, xp)}
+            onNotify={addNotification}
           />
         ) : (
           <Dashboard 
