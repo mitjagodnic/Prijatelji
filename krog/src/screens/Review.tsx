@@ -52,6 +52,13 @@ export function Review() {
       <Questionnaire
         person={person}
         onCancel={() => setMode({ kind: 'triage' })}
+        onStranger={() => {
+          const prev = person;
+          update((s) => ({ ...s, people: { ...s.people, [person.id]: { ...s.people[person.id], status: 'archived' } } }));
+          toast(`${person.name}: neznanec, brez opomnikov`, () => update((s) => ({ ...s, people: { ...s.people, [person.id]: prev } })));
+          setMode({ kind: 'triage' });
+          window.scrollTo({ top: 0 });
+        }}
         onDone={(a, b) => {
           update((s) => ({ ...s, people: saveAnswers(s.people, mode.id, a, b) }));
           setMode({ kind: 'result', id: mode.id });

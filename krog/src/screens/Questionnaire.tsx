@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { ChevronLeft, X } from 'lucide-react';
 import type { Answers, Person, Tier } from '../types';
-import { QUESTIONS, EMPTY_ANSWERS } from '../logic/questions';
+import { QUESTIONS, EMPTY_ANSWERS, UNKNOWN_DEFAULTS } from '../logic/questions';
 import { firstName } from '../logic/util';
 import { profileOf } from '../logic/scoring';
 import { useStore } from '../store';
@@ -55,10 +55,13 @@ export function Questionnaire({
   person,
   onDone,
   onCancel,
+  onStranger,
 }: {
   person: Person;
   onDone: (a: Answers, birthday?: string) => void;
   onCancel: () => void;
+  /** Izbran "Neznanec": vprašalnik se konča, oseba gre med "Ne vzdržujem" */
+  onStranger: () => void;
 }) {
   const [step, setStep] = useState(0);
   const [ans, setAns] = useState<Answers>(person.answers ?? { ...EMPTY_ANSWERS, distance: 'local' });
@@ -74,7 +77,20 @@ export function Questionnaire({
   const pick = (v: string | number) => {
     if (lock.current) return;
     lock.current = true;
-    setAns((a) => ({ ...a, [q.id]: v }));
+    if (q.id === 'relation' && v === 'stranger') {
+      setTimeout(() => {
+        lock.current = false;
+        onStranger();
+      }, 160);
+      return;
+    }
+    setAns((a) => {
+      const unknown = new Set(a.unknown ?? []);
+      if (v === 'unknown') unknown.add(q.id);
+      else unknown.delete(q.id);
+      const value = v === 'unknown' ? UNKNOWN_DEFAULTS[q.id as keyof Answers] : v;
+      return { ...a, [q.id]: value, unknown: unknown.size ? [...unknown] : undefined };
+    });
     setTouched((t) => new Set(t).add(q.id));
     setTimeout(() => {
       lock.current = false;
@@ -115,7 +131,9 @@ export function Questionnaire({
         <div className="opts">
           {q.options!.map((o) => {
             const label = q.id === 'initiative' && o.value === 'them' ? `Večinoma ${name}` : o.label;
-            const selected = touched.has(q.id) && ans[q.id as keyof Answers] === o.value;
+            const isUnknown = !!ans.unknown?.includes(q.id);
+            const selected =
+              touched.has(q.id) && (o.value === 'unknown' ? isUnknown : !isUnknown && ans[q.id as keyof Answers] === o.value);
             return (
               <button key={String(o.value)} className="opt" aria-pressed={selected} onClick={() => pick(o.value)}>
                 <b>{label}</b>
@@ -233,7 +251,7 @@ export function saveAnswers(people: Record<string, Person>, id: string, a: Answe
 
 /** Ponovna ocena iz kartice osebe */
 export function QuizOverlay({ id }: { id: string }) {
-  const { state, update } = useStore();
+  const { state, update, toast } = useStore();
   const ui = useUI();
   const [done, setDone] = useState(false);
   const person = state.people[id];
@@ -253,6 +271,12 @@ export function QuizOverlay({ id }: { id: string }) {
         <Questionnaire
           person={person}
           onCancel={ui.close}
+          onStranger={() => {
+            const prev = person;
+            update((s) => ({ ...s, people: { ...s.people, [id]: { ...s.people[id], status: 'archived' } } }));
+            ui.close();
+            toast(`${person.name}: neznanec, brez opomnikov`, () => update((s) => ({ ...s, people: { ...s.people, [id]: prev } })));
+          }}
           onDone={(a, b) => {
             update((s) => ({ ...s, people: saveAnswers(s.people, id, a, b) }));
             setDone(true);

@@ -179,3 +179,22 @@ describe('slovenščina', () => {
     expect(inText(3)).toBe('čez 3 dni');
   });
 });
+
+describe('odgovor "Ne vem"', () => {
+  const base = (extra: Partial<Person>): Person => ({
+    id: 'u', name: 'Alen', phones: [], emails: [], sources: ['contacts'], status: 'active', log: [],
+    createdAt: new Date().toISOString(), reviewedAt: new Date().toISOString(),
+    answers: A({ closeness: 4, trust: 1, energy: 0, unknown: ['energy'], initiative: 'none' }), ...extra,
+  });
+  it('neznan sentiment je nevtralen, prva ocena srečanja ga takoj določi', () => {
+    const rules = emptyState().settings.rules;
+    expect(profileOf(base({}), rules)!.energy).toBe('neutral');
+    const drained = base({ log: [{ id: '1', type: 'coffee', date: new Date().toISOString(), rating: -1 }] });
+    expect(profileOf(drained, rules)!.energy).toBe('drain');
+    const charged = base({ log: [{ id: '1', type: 'coffee', date: new Date().toISOString(), rating: 1 }] });
+    expect(profileOf(charged, rules)!.energy).toBe('charge');
+  });
+  it('"Nihče se ne javlja" da manj točk vzajemnosti kot "enako"', () => {
+    expect(scoreOf(A({ initiative: 'none' }))).toBeLessThan(scoreOf(A({ initiative: 'both' })));
+  });
+});
