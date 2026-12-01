@@ -1,5 +1,6 @@
 # Zgradi aplikacijo Krog (mapa krog/) in jo objavi na GitHub Pages.
-# Pogoj: Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+# Pogoj za objavo: Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+# Dokler Pages ni vklopljen, workflow samo zgradi in testira ter izpiše opombo.
 name: Krog na GitHub Pages
 
 on:
@@ -22,6 +23,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.pages.outputs.enabled }}
     defaults:
       run:
         working-directory: krog
@@ -35,13 +38,25 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - uses: actions/configure-pages@v5
+      - name: Ali je GitHub Pages vklopljen?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" --silent 2>/dev/null; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages še ni vklopljen. Settings -> Pages -> Source: GitHub Actions, nato ta workflow poženi znova (Run workflow)."
+          fi
       - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.enabled == 'true'
         with:
           path: krog/dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.pages == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

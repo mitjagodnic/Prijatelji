@@ -107,7 +107,7 @@ Aplikacija je statična, zato jo lahko gostiš kjerkoli s HTTPS (obvezno za PWA)
   1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
      Za zaseben repozitorij to zahteva GitHub Pro, sicer mora biti repozitorij javen.
   2. Združi to vejo v `main` (ali v zavihku Actions ročno poženi »Krog na GitHub Pages«).
-  3. Aplikacija bo na `https://mitjagodnic.github.io/Storydoing-akademija/`.
+  3. Aplikacija bo na `https://mitjagodnic.github.io/Prijatelji/`.
      Stran je javno dostopna, tvoji podatki pa ostanejo v telefonu, zato jih nihče drug ne vidi.
 
 Na telefonu odpri naslov in izberi **Dodaj na začetni zaslon** (iPhone: Deli → Dodaj na začetni zaslon).
