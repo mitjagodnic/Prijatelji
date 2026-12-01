@@ -198,3 +198,18 @@ describe('odgovor "Ne vem"', () => {
     expect(scoreOf(A({ initiative: 'none' }))).toBeLessThan(scoreOf(A({ initiative: 'both' })));
   });
 });
+
+describe('prekinitev odnosa', () => {
+  it('oseba gre med "Ne vzdržujem" in obdrži doslej dane odgovore', async () => {
+    const { dropPerson } = await import('../src/screens/Questionnaire');
+    const s = demoState(emptyState());
+    const p = Object.values(s.people).find((x) => x.status === 'active')!;
+    const partial = A({ relation: 'friend', closeness: 2, direction: 'reduce' });
+    const out = dropPerson(s.people, p.id, partial)[p.id];
+    expect(out.status).toBe('archived');
+    expect(out.answers?.closeness).toBe(2);
+    const stranger = dropPerson(s.people, p.id)[p.id];
+    expect(stranger.status).toBe('archived');
+    expect(stranger.answers).toEqual(p.answers);
+  });
+});

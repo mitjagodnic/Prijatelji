@@ -114,7 +114,7 @@ export function More() {
       daily: state.settings.dailyCalendarReminder,
       appUrl: location.href.split('#')[0],
     });
-    download(`krog-opomniki-${dayKey(now)}.ics`, ics, 'text/calendar;charset=utf-8');
+    download(`friends-opomniki-${dayKey(now)}.ics`, ics, 'text/calendar;charset=utf-8');
     toast('Datoteka za koledar je pripravljena');
   };
 
@@ -144,7 +144,7 @@ export function More() {
           <Info size={18} />
           <div>
             To je predogled znotraj Claude. Uvoz in vprašalnik delujeta, podatki pa ostanejo le v tem brskalniku. Obvestila in
-            izvoz v koledar delujejo, ko Krog namestiš na svoj naslov (glej README).
+            izvoz v koledar delujejo, ko aplikacijo namestiš na svoj naslov (glej README).
           </div>
         </div>
       )}
@@ -235,7 +235,7 @@ export function More() {
               <button
                 className="btn btn-sm btn-soft"
                 onClick={async () => {
-                  const s = summaryFor(buildPlan(state, 0, now)[0]) ?? { title: 'Krog', body: 'Danes ni nikogar na vrsti.' };
+                  const s = summaryFor(buildPlan(state, 0, now)[0]) ?? { title: 'Friends', body: 'Danes ni nikogar na vrsti.' };
                   const ok = await showNotification(s.title, s.body);
                   if (!ok) toast('Obvestila ni bilo mogoče prikazati');
                 }}
@@ -264,8 +264,8 @@ export function More() {
               {sup.ios
                 ? 'Na iPhonu obvestila delujejo le, če Krog dodaš na začetni zaslon (Deli → Dodaj na začetni zaslon). Za opomnike ob točno določeni uri, tudi ko aplikacija ni odprta, dodaj opomnike v koledar spodaj.'
                 : sup.periodicSync
-                  ? 'Na Androidu Krog po namestitvi (meni ⋮ → Namesti aplikacijo) pošlje dnevno obvestilo tudi, ko ni odprt. Brskalnik sam izbere točen trenutek, zato je koledar najbolj natančen.'
-                  : 'Ta brskalnik obvestila pokaže, ko je Krog odprt. Za zanesljive opomnike ob izbrani uri dodaj opomnike v koledar.'}
+                  ? 'Na Androidu aplikacija po namestitvi (meni ⋮ → Namesti aplikacijo) pošlje dnevno obvestilo tudi, ko ni odprta. Brskalnik sam izbere točen trenutek, zato je koledar najbolj natančen.'
+                  : 'Ta brskalnik obvestila pokaže, ko je aplikacija odprta. Za zanesljive opomnike ob izbrani uri dodaj opomnike v koledar.'}
             </div>
           </div>
         </div>
@@ -275,7 +275,7 @@ export function More() {
         <h3>Opomniki v koledarju</h3>
         <p className="small muted" style={{ marginBottom: 10 }}>
           Najbolj zanesljiv način: načrt za 30 dni in rojstni dnevi postanejo dogodki z opomnikom ob {state.settings.notifyHour}:00. Koledar
-          na telefonu te opomni, tudi ko je Krog zaprt. Izvozi znova enkrat na mesec.
+          na telefonu te opomni, tudi ko je aplikacija zaprta. Izvozi znova enkrat na mesec.
         </p>
         <label className="row small" style={{ marginBottom: 10 }}>
           <input
@@ -305,7 +305,7 @@ export function More() {
             className="btn btn-soft btn-block"
             onClick={async () => {
               const json = JSON.stringify(state, null, 1);
-              if (!EMBED) return download(`krog-kopija-${dayKey(now)}.json`, json, 'application/json');
+              if (!EMBED) return download(`friends-kopija-${dayKey(now)}.json`, json, 'application/json');
               try {
                 await navigator.clipboard.writeText(json);
                 toast('Kopija je v odložišču. Prilepi jo v beležko.');
@@ -329,7 +329,7 @@ export function More() {
                   update(() => s);
                   toast(`Obnovljeno: ${plural(Object.keys(s.people).length, OSEB)}`);
                 } catch {
-                  toast('To ni veljavna varnostna kopija Kroga');
+                  toast('To ni veljavna varnostna kopija aplikacije Friends');
                 }
               }}
             />
@@ -363,7 +363,7 @@ export function More() {
           <h3>Namesti kot aplikacijo</h3>
           <p className="small muted">
             {sup.ios
-              ? 'V Safariju tapni Deli → Dodaj na začetni zaslon. Krog se bo odpiral kot prava aplikacija, brez naslovne vrstice.'
+              ? 'V Safariju tapni Deli → Dodaj na začetni zaslon. Odpirala se bo kot prava aplikacija, brez naslovne vrstice.'
               : 'V meniju brskalnika izberi Namesti aplikacijo ali Dodaj na začetni zaslon.'}
           </p>
         </section>

@@ -55,13 +55,16 @@ export function Questionnaire({
   person,
   onDone,
   onCancel,
-  onStranger,
+  onDrop,
 }: {
   person: Person;
   onDone: (a: Answers, birthday?: string) => void;
   onCancel: () => void;
-  /** Izbran "Neznanec": vprašalnik se konča, oseba gre med "Ne vzdržujem" */
-  onStranger: () => void;
+  /**
+   * "Neznanec" ali "Prekiniti": vprašalnik se konča, oseba gre med "Ne vzdržujem".
+   * Pri prekinitvi dobi doslej dane odgovore.
+   */
+  onDrop: (reason: 'stranger' | 'end', partial?: Answers) => void;
 }) {
   const [step, setStep] = useState(0);
   const [ans, setAns] = useState<Answers>(person.answers ?? { ...EMPTY_ANSWERS, distance: 'local' });
@@ -77,10 +80,11 @@ export function Questionnaire({
   const pick = (v: string | number) => {
     if (lock.current) return;
     lock.current = true;
-    if (q.id === 'relation' && v === 'stranger') {
+    if ((q.id === 'relation' && v === 'stranger') || (q.id === 'direction' && v === 'end')) {
+      const reason = v === 'end' ? 'end' : 'stranger';
       setTimeout(() => {
         lock.current = false;
-        onStranger();
+        onDrop(reason, reason === 'end' ? { ...ans, direction: 'reduce' } : undefined);
       }, 160);
       return;
     }
@@ -249,6 +253,24 @@ export function saveAnswers(people: Record<string, Person>, id: string, a: Answe
   };
 }
 
+/** Oseba gre med "Ne vzdržujem"; pri prekinitvi ohrani doslej dane odgovore */
+export function dropPerson(people: Record<string, Person>, id: string, partial?: Answers): Record<string, Person> {
+  const p = people[id];
+  return {
+    ...people,
+    [id]: {
+      ...p,
+      status: 'archived',
+      ...(partial ? { answers: partial, reviewedAt: new Date().toISOString() } : {}),
+      snoozedUntil: undefined,
+    },
+  };
+}
+
+export function dropMessage(name: string, reason: 'stranger' | 'end'): string {
+  return reason === 'end' ? `${name}: odnos prekinjen, brez opomnikov` : `${name}: neznanec, brez opomnikov`;
+}
+
 /** Ponovna ocena iz kartice osebe */
 export function QuizOverlay({ id }: { id: string }) {
   const { state, update, toast } = useStore();
@@ -271,11 +293,11 @@ export function QuizOverlay({ id }: { id: string }) {
         <Questionnaire
           person={person}
           onCancel={ui.close}
-          onStranger={() => {
+          onDrop={(reason, partial) => {
             const prev = person;
-            update((s) => ({ ...s, people: { ...s.people, [id]: { ...s.people[id], status: 'archived' } } }));
+            update((s) => ({ ...s, people: dropPerson(s.people, id, partial) }));
             ui.close();
-            toast(`${person.name}: neznanec, brez opomnikov`, () => update((s) => ({ ...s, people: { ...s.people, [id]: prev } })));
+            toast(dropMessage(person.name, reason), () => update((s) => ({ ...s, people: { ...s.people, [id]: prev } })));
           }}
           onDone={(a, b) => {
             update((s) => ({ ...s, people: saveAnswers(s.people, id, a, b) }));

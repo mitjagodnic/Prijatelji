@@ -41,10 +41,10 @@ export function buildIcs(state: AppState, plan: PlanDay[], opt: IcsOptions): str
   const L: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Krog//SL',
+    'PRODID:-//Friends//SL',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:Krog',
+    'X-WR-CALNAME:Friends',
   ];
   const ds = stamp();
 
@@ -57,12 +57,12 @@ export function buildIcs(state: AppState, plan: PlanDay[], opt: IcsOptions): str
       `DTSTART:${dt(start, hour)}`,
       `DTEND:${dt(start, hour)}`.replace(/0000$/, '1500'),
       'RRULE:FREQ=DAILY',
-      `SUMMARY:${esc('Krog: kdo je danes na vrsti?')}`,
-      `DESCRIPTION:${esc('Odpri Krog in poglej današnje predloge.\n' + opt.appUrl)}`,
+      `SUMMARY:${esc('Friends: kdo je danes na vrsti?')}`,
+      `DESCRIPTION:${esc('Odpri Friends in poglej današnje predloge.\n' + opt.appUrl)}`,
       `URL:${opt.appUrl}`,
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
-      `DESCRIPTION:${esc('Krog: kdo je danes na vrsti?')}`,
+      `DESCRIPTION:${esc('Friends: kdo je danes na vrsti?')}`,
       'TRIGGER:PT0M',
       'END:VALARM',
       'END:VEVENT',

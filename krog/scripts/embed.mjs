@@ -22,7 +22,7 @@ html = html
   .replace(/<\/?body>\s*/g, '')
   .replace(/<meta charset[^>]*>\s*/, '')
   .replace(/<meta name="viewport"[^>]*>\s*/, '')
-  .replace('<title>Krog</title>', '<title>Krog ljudi</title>\n<meta name="claude:viewport-fit-sides" content="cover">');
+  .replace('<title>Friends</title>', '<title>Friends app</title>\n<meta name="claude:viewport-fit-sides" content="cover">');
 
 html += `\n<style>${cssCode}</style>\n<script type="module">${jsCode}</script>\n`;
 writeFileSync(join(dir, 'krog-predogled.html'), html);

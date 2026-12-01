@@ -302,7 +302,7 @@ function Welcome() {
     <>
       <header className="top">
         <div>
-          <h1 className="title">Krog</h1>
+          <h1 className="title">Friends</h1>
           <p className="kicker">Ljudje v tvojem življenju, po pomembnosti.</p>
         </div>
       </header>
@@ -310,7 +310,7 @@ function Welcome() {
         <Rings dots={sample} label="Primer krogov" />
         <div className="stack">
           <p>
-            Uvozi kontakte iz telefona in ljudi z Instagrama. Za vsako osebo odgovoriš na nekaj hitrih vprašanj, Krog jo
+            Uvozi kontakte iz telefona in ljudi z Instagrama. Za vsako osebo odgovoriš na nekaj hitrih vprašanj, aplikacija jo
             uvrsti v enega od petih krogov in ti pove, kdaj ji pošlji sporočilo, jo pokliči ali povabi na kavo, kosilo,
             k sebi ali na dopust.
           </p>

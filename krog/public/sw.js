@@ -1,4 +1,4 @@
-/* Krog service worker: delovanje brez povezave + dnevna obvestila v ozadju. */
+/* Friends service worker: delovanje brez povezave + dnevna obvestila v ozadju. */
 const CACHE = 'krog-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png'];
 
@@ -136,10 +136,10 @@ self.addEventListener('push', (e) => {
   try {
     data = e.data ? e.data.json() : {};
   } catch (err) {
-    data = { title: 'Krog', body: e.data ? e.data.text() : '' };
+    data = { title: 'Friends', body: e.data ? e.data.text() : '' };
   }
   e.waitUntil(
-    self.registration.showNotification(data.title || 'Krog', {
+    self.registration.showNotification(data.title || 'Friends', {
       body: data.body || 'Poglej, kdo je danes na vrsti.',
       icon: './icon-192.png',
       tag: 'krog-push',

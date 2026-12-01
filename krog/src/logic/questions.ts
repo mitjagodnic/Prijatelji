@@ -31,7 +31,7 @@ export const QUESTIONS: Question[] = [
       { value: 'work', label: 'Posel ali sodelavec' },
       { value: 'mentor', label: 'Mentor ali vzornik' },
       { value: 'acquaintance', label: 'Znanec ali znanka' },
-      { value: 'stranger', label: 'Neznanec ali neznanka', sub: 'Ne poznam te osebe. Krog je ne bo predlagal.' },
+      { value: 'stranger', label: 'Neznanec ali neznanka', sub: 'Ne poznam te osebe. Aplikacija je ne bo predlagala.' },
     ],
   },
   {
@@ -102,6 +102,7 @@ export const QUESTIONS: Question[] = [
       { value: 'deepen', label: 'Poglobiti', sub: 'Več stika in več skupnega časa' },
       { value: 'keep', label: 'Ohraniti, kot je' },
       { value: 'reduce', label: 'Zmanjšati', sub: 'Manj časa in energije' },
+      { value: 'end', label: 'Prekiniti', sub: 'Ne želiš več stika. Aplikacija te ne bo več opominjala.' },
     ],
   },
   {

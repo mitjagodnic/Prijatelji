@@ -166,7 +166,7 @@ export function Rules() {
         </div>
         <p className="small muted" style={{ marginTop: 12 }}>
           Stopnje vložka od najmanjše do največje: sporočilo, klic, kava ali pijača ali aktivnost, kosilo, večerja, obisk pri
-          tebi doma, izlet ali dopust. Večje dejanje šteje tudi kot manjše: po večerji te Krog ne bo opominjal za kavo.
+          tebi doma, izlet ali dopust. Večje dejanje šteje tudi kot manjše: po večerji te aplikacija ne bo opominjala za kavo.
         </p>
       </section>
 

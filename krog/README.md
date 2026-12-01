@@ -1,8 +1,8 @@
-# Krog
+# Friends
 
 Mobilna spletna aplikacija (PWA) za kategoriziranje in prioritiziranje ljudi v tvojem življenju.
 Uvoziš kontakte iz telefona in ljudi z Instagrama, za vsako osebo odgovoriš na kratek vprašalnik,
-Krog jo uvrsti v enega od petih krogov in ti vsak dan pove, koga je čas poklicati, mu pisati ali ga
+aplikacija jo uvrsti v enega od petih krogov in ti vsak dan pove, koga je čas poklicati, mu pisati ali ga
 povabiti na kavo, pijačo, kosilo, večerjo, k sebi domov ali na dopust.
 
 Vsi podatki ostanejo v napravi (IndexedDB). Strežnika ni.
@@ -56,7 +56,7 @@ Vprašalnik (9 vprašanj z enim dotikom + 2 neobvezni):
 | 5 | Širša mreža | <28 | 500 | vsakih 6 mesecev | sporočilo |
 
 Varovala: partner je vedno v krogu 1; bližnja družina ne pade pod krog 3; nekdo, ki ga pokličeš ob treh
-zjutraj in ti je blizu, je vsaj v krogu 2; komaj poznani ne morejo v kroge 1–3. Krog lahko vedno
+zjutraj in ti je blizu, je vsaj v krogu 2; komaj poznani ne morejo v kroge 1–3. Krog osebe lahko vedno
 spremeniš ročno. Ocene po srečanjih (izčrpano / v redu / napolnjeno) sčasoma popravijo sentiment.
 
 ### 4. Pravila: kaj si kdo zasluži
@@ -83,7 +83,7 @@ izlet ali dopust. Vsako dejanje ima svoj ritem (npr. v krogu 2: sporočilo vsaka
   rojstni dnevi in opomnik za darilo 7 dni prej. Gumbi za klic, SMS, WhatsApp in Instagram s
   pripravljenim besedilom.
 * **Obvestila**: na Androidu po namestitvi tudi v ozadju (Periodic Background Sync); na iPhonu ko je
-  Krog dodan na začetni zaslon in odprt.
+  aplikacija dodana na začetni zaslon in odprta.
 * **Koledar (.ics)**: najzanesljivejše na vseh telefonih. Načrt za 30 dni, rojstni dnevi (letno) in
   dnevni opomnik ob izbrani uri.
 
@@ -106,7 +106,7 @@ Aplikacija je statična, zato jo lahko gostiš kjerkoli s HTTPS (obvezno za PWA)
 * **GitHub Pages** (pripravljeno v `.github/workflows/krog-pages.yml`):
   1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
      Za zaseben repozitorij to zahteva GitHub Pro, sicer mora biti repozitorij javen.
-  2. Združi to vejo v `main` (ali v zavihku Actions ročno poženi »Krog na GitHub Pages«).
+  2. Združi to vejo v `main` (ali v zavihku Actions ročno poženi »Friends na GitHub Pages«).
   3. Aplikacija bo na `https://mitjagodnic.github.io/Prijatelji/`.
      Stran je javno dostopna, tvoji podatki pa ostanejo v telefonu, zato jih nihče drug ne vidi.
 

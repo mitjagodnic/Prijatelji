@@ -1,7 +1,7 @@
-# Zgradi aplikacijo Krog (mapa krog/) in jo objavi na GitHub Pages.
+# Zgradi aplikacijo Friends (mapa krog/) in jo objavi na GitHub Pages.
 # Pogoj za objavo: Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
 # Dokler Pages ni vklopljen, workflow samo zgradi in testira ter izpiše opombo.
-name: Krog na GitHub Pages
+name: Friends na GitHub Pages
 
 on:
   push:

@@ -8,7 +8,7 @@ import { needsReview } from '../logic/schedule';
 import { OSEB, normName, plural } from '../logic/util';
 import { mergeInto } from '../import/merge';
 import { Avatar, Modal } from '../components/bits';
-import { Questionnaire, ResultView, saveAnswers } from './Questionnaire';
+import { Questionnaire, ResultView, dropMessage, dropPerson, saveAnswers } from './Questionnaire';
 
 type Filter = 'all' | 'contacts' | 'instagram';
 
@@ -52,10 +52,10 @@ export function Review() {
       <Questionnaire
         person={person}
         onCancel={() => setMode({ kind: 'triage' })}
-        onStranger={() => {
+        onDrop={(reason, partial) => {
           const prev = person;
-          update((s) => ({ ...s, people: { ...s.people, [person.id]: { ...s.people[person.id], status: 'archived' } } }));
-          toast(`${person.name}: neznanec, brez opomnikov`, () => update((s) => ({ ...s, people: { ...s.people, [person.id]: prev } })));
+          update((s) => ({ ...s, people: dropPerson(s.people, person.id, partial) }));
+          toast(dropMessage(person.name, reason), () => update((s) => ({ ...s, people: { ...s.people, [person.id]: prev } })));
           setMode({ kind: 'triage' });
           window.scrollTo({ top: 0 });
         }}
@@ -172,7 +172,7 @@ export function Review() {
             )}
           </div>
           <p className="small muted" style={{ textAlign: 'center' }}>
-            Ne vzdržujem pomeni, da te Krog ne bo opominjal. Osebo lahko kadarkoli obnoviš v zavihku Ljudje.
+            Ne vzdržujem pomeni, da te aplikacija ne bo opominjala. Osebo lahko kadarkoli obnoviš v zavihku Ljudje.
           </p>
         </div>
       ) : (

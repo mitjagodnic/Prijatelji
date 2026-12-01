@@ -58,7 +58,7 @@ export async function enableNotifications(): Promise<{ ok: boolean; periodic: bo
       ok: false,
       periodic: false,
       message: support().ios
-        ? 'Na iPhonu dodaj Krog na začetni zaslon (Deli → Dodaj na začetni zaslon) in ga odpri od tam.'
+        ? 'Na iPhonu dodaj aplikacijo Friends na začetni zaslon (Deli → Dodaj na začetni zaslon) in jo odpri od tam.'
         : 'Ta brskalnik ne podpira obvestil.',
     };
   }
@@ -79,7 +79,7 @@ export async function enableNotifications(): Promise<{ ok: boolean; periodic: bo
     ok: true,
     periodic,
     message: periodic
-      ? 'Obvestila so vklopljena. Krog te bo opomnil tudi, ko aplikacija ni odprta.'
+      ? 'Obvestila so vklopljena. Aplikacija te bo opomnila tudi, ko ni odprta.'
       : 'Obvestila so vklopljena, ko je aplikacija odprta. Za zanesljive opomnike dodaj opomnike v koledar.',
   };
 }
