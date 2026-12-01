@@ -31,6 +31,7 @@ export const QUESTIONS: Question[] = [
       { value: 'work', label: 'Posel ali sodelavec' },
       { value: 'mentor', label: 'Mentor ali vzornik' },
       { value: 'acquaintance', label: 'Znanec ali znanka' },
+      { value: 'stranger', label: 'Neznanec ali neznanka', sub: 'Ne poznam te osebe. Krog je ne bo predlagal.' },
     ],
   },
   {
@@ -57,6 +58,7 @@ export const QUESTIONS: Question[] = [
       { value: 0, label: 'Nevtralno' },
       { value: -1, label: 'Malo utrujeno' },
       { value: -2, label: 'Izčrpano', sub: 'Potrebuješ čas, da si opomoreš' },
+      { value: 'unknown', label: 'Ne vem', sub: 'Že dolgo ni bilo stika. Določi se po prvem srečanju.' },
     ],
   },
   {
@@ -77,6 +79,7 @@ export const QUESTIONS: Question[] = [
       { value: 'both', label: 'Približno enako' },
       { value: 'me', label: 'Večinoma jaz' },
       { value: 'them', label: 'Večinoma druga stran' },
+      { value: 'none', label: 'Nihče', sub: 'Že dolgo ni stika' },
     ],
   },
   {
@@ -88,6 +91,7 @@ export const QUESTIONS: Question[] = [
       { value: 2, label: 'Zelo' },
       { value: 1, label: 'Deloma' },
       { value: 0, label: 'Ne posebej' },
+      { value: 'unknown', label: 'Ne vem' },
     ],
   },
   {
@@ -123,6 +127,7 @@ export const QUESTIONS: Question[] = [
       { value: 'near', label: 'Do ene ure vožnje' },
       { value: 'country', label: 'Drugje v državi' },
       { value: 'abroad', label: 'V tujini' },
+      { value: 'unknown', label: 'Ne vem' },
     ],
   },
   {
@@ -150,6 +155,13 @@ export const QUESTIONS: Question[] = [
     hint: 'Neobvezno. Leto lahko izpustiš.',
   },
 ];
+
+/** Vrednost, ki se uporabi pri odgovoru "Ne vem" */
+export const UNKNOWN_DEFAULTS: Partial<Record<keyof Answers, string | number>> = {
+  energy: 0,
+  growth: 0,
+  distance: 'near',
+};
 
 export const EMPTY_ANSWERS: Answers = {
   relation: 'friend',

@@ -24,7 +24,7 @@ const RELATION_PTS: Record<Answers['relation'], number> = {
   work: 0,
   acquaintance: -5,
 };
-const INITIATIVE_PTS: Record<Answers['initiative'], number> = { both: 10, them: 8, me: 3 };
+const INITIATIVE_PTS: Record<Answers['initiative'], number> = { both: 10, them: 8, me: 3, none: 2 };
 const DIRECTION_PTS: Record<Direction, number> = { deepen: 5, keep: 0, reduce: -10 };
 
 export function scoreParts(a: Answers): ScorePart[] {
@@ -79,8 +79,10 @@ export function autoTier(a: Answers): Tier {
 export function effectiveEnergy(p: Person): number {
   const base = p.answers?.energy ?? 0;
   const rated = p.log.filter((l) => typeof l.rating === 'number').slice(-5);
+  const avg = rated.length ? rated.reduce((s, l) => s + (l.rating ?? 0), 0) / rated.length : 0;
+  // "Ne vem": sentiment določijo ocene srečanj, takoj od prve naprej
+  if (p.answers?.unknown?.includes('energy')) return rated.length ? avg * 2 : 0;
   if (rated.length < 2) return base;
-  const avg = rated.reduce((s, l) => s + (l.rating ?? 0), 0) / rated.length;
   return 0.6 * base + 0.4 * avg * 2;
 }
 

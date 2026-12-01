@@ -14,6 +14,8 @@ export function Deserve({ person, prof, settings }: { person: Person; prof: Prof
   const mods: string[] = [];
   if (prof.energy !== 'neutral') mods.push(`${e.label}: ${e.note.toLowerCase()}`);
   if (prof.direction !== 'keep') mods.push(`Želiš ${d.label.toLowerCase()}: ${prof.direction === 'deepen' ? 'pogosteje in stopnjo više.' : 'redkeje in stopnjo niže.'}`);
+  if (person.answers?.unknown?.includes('energy'))
+    mods.push('Sentiment še ni znan, zato velja nevtralno. Po srečanju ga določi tvoja ocena (izčrpano, v redu, napolnjeno).');
   if (person.answers?.distance === 'abroad') mods.push('Živi v tujini: srečanja v živo so redkejša, klici pogostejši.');
 
   return (

@@ -18,7 +18,7 @@ export type Status = 'new' | 'later' | 'active' | 'archived';
 export type Source = 'contacts' | 'instagram' | 'manual';
 export type LastContact = 'week' | 'month' | 'quarter' | 'year' | 'older' | 'never';
 export type Distance = 'local' | 'near' | 'country' | 'abroad';
-export type Initiative = 'me' | 'both' | 'them';
+export type Initiative = 'me' | 'both' | 'them' | 'none';
 export type BirthdayRule = 'none' | 'message' | 'call' | 'gift' | 'celebrate';
 export type HelpRule = 'always' | 'mostly' | 'judgement' | 'no';
 
@@ -37,6 +37,8 @@ export interface Answers {
   lastContact: LastContact;
   distance: Distance;
   together: string[];
+  /** Vprašanja z odgovorom "Ne vem" (vrednost je takrat privzeta) */
+  unknown?: string[];
 }
 
 export interface LogEntry {
